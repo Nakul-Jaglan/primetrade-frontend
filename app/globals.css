@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+    :root {
+        --bg-primary: #0a0e27;
+        --bg-secondary: #141829;
+        --bg-tertiary: #1e2442;
+        --text-primary: #f5f7fa;
+        --text-secondary: #a8aec4;
+        --text-tertiary: #7a8096;
+        --border: #242f48;
+        --accent-primary: #4a90e2;
+        --accent-primary-hover: #3a75c4;
+        --accent-secondary: #5b9eeb;
+        --success: #52d273;
+        --success-dark: #2d7e4a;
+        --warning: #ffa94d;
+        --warning-dark: #8d5a1f;
+        --danger: #ff6b6b;
+        --danger-dark: #8d3535;
+        --neutral: #3a4458;
+    }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+    html {
+        scroll-behavior: smooth;
+    }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    body {
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: var(--font-montserrat), sans-serif;
+        line-height: 1.6;
+    }
+
+    button {
+        cursor: pointer;
+        font-family: var(--font-montserrat), sans-serif;
+        transition: all 0.2s ease;
+    }
+
+    input, textarea, select {
+        font-family: var(--font-montserrat), sans-serif;
+    }
+
+    ::selection {
+        background: var(--accent-primary);
+        color: var(--text-primary);
+    }
+
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--bg-secondary);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--bg-tertiary);
+        border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--accent-primary);
+    }
 }
